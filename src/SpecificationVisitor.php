@@ -8,7 +8,7 @@ namespace Rasuvaeff\Specification;
  * Visitor for specification types. Each method returns the template type T,
  * allowing different visitors to produce different result types.
  *
- * @template T
+ * @template-covariant T
  * @api
  */
 interface SpecificationVisitor
