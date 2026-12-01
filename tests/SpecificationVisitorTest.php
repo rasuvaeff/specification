@@ -29,7 +29,7 @@ final class SpecificationVisitorTest
 
         $docComment = $reflection->getDocComment();
         Assert::true(is_string($docComment));
-        Assert::string($docComment)->contains('@template T');
+        Assert::string($docComment)->contains('@template-covariant T');
 
         $methods = $reflection->getMethods();
         Assert::count($methods, 9);

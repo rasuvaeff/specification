@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- `SpecificationVisitor` declares its template as `@template-covariant T`: Psalm
+  7.24 rejects passing a `SpecificationVisitor<bool>` or `<void>` where
+  `<mixed>` is expected. Docblock only, no runtime change.
 - Mutation testing now counts code the tests execute but do not name in `#[Covers]` (`infection --threads=max --with-uncovered`); the `PublicVisibility` mutator is off and default values in parameter lists are ignored. No `src/` changes.
 
 ## 1.4.0 — 2026-10-17
