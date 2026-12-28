@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Psalm 7.46+ (`MissingTypeArguments` on parameter, return and property
+  declarations): every `Specification` reference in `src/` docblocks names its
+  type argument — `Specification<mixed>`, as every built-in spec already
+  `@implements` — and `Specification[]` is spelled out as
+  `array<int, Specification<mixed>>` (same shape). `OrSpecification::create()`
+  passes its variadic through `array_values()`, a no-op on an int-keyed array,
+  so Psalm sees the `array<int, …>` the constructor declares. Docblock only,
+  no runtime change. One static tightening: a custom leaf declaring
+  `@implements Specification<T>` with a `T` other than `mixed` now gets an
+  `InvalidArgument` from `withSpecification()`, `withNot()`,
+  `OrSpecification::create()` and `NotSpecification::create()`, where the bare
+  name accepted it — those nodes hand a `SpecificationVisitor<mixed>` to their
+  children, which such a leaf's `accept()` does not take.
 - `SpecificationVisitor` declares its template as `@template-covariant T`: Psalm
   7.24 rejects passing a `SpecificationVisitor<bool>` or `<void>` where
   `<mixed>` is expected. Docblock only, no runtime change.

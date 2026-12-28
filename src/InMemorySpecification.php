@@ -142,6 +142,8 @@ final readonly class InMemorySpecification implements SpecificationVisitor
      * UNKNOWN (null) — a row is kept only by TRUE. UNKNOWN arises exactly
      * where SQL's does: a NULL row value under a scalar comparison or a
      * BETWEEN, and a NULL bound of a BETWEEN.
+     *
+     * @param Specification<mixed> $specification
      */
     private function triState(Specification $specification): ?bool
     {
@@ -449,6 +451,8 @@ final readonly class InMemorySpecification implements SpecificationVisitor
      * shapes for which the SQL visitor throws "NOT specification cannot be
      * empty": comparisons, the LIKE family, raw leaves and OR conditions
      * contribute; empty groups and the order/limit/offset modifiers do not.
+     *
+     * @param Specification<mixed> $specification
      */
     private function contributesNoCondition(Specification $specification): bool
     {

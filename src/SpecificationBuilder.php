@@ -136,7 +136,7 @@ final class SpecificationBuilder
         [$existingConditions, $existingModifiers] = $this->splitModifiers(specification: $this->specification);
         [$callbackConditions, $callbackModifiers] = $this->splitModifiers(specification: $builder->build());
 
-        /** @var list<Specification> $orSpecifications */
+        /** @var list<Specification<mixed>> $orSpecifications */
         $orSpecifications = [];
         $callbackBranch = $callbackConditions === []
             ? null
@@ -240,7 +240,7 @@ final class SpecificationBuilder
     }
 
     /**
-     * @return array{list<Specification>, list<Specification>}
+     * @return array{list<Specification<mixed>>, list<Specification<mixed>>}
      */
     private function splitModifiers(CompositeSpecification $specification): array
     {
