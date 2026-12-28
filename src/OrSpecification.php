@@ -11,7 +11,7 @@ namespace Rasuvaeff\Specification;
 final readonly class OrSpecification implements Specification
 {
     /**
-     * @param Specification[] $specifications
+     * @param array<int, Specification<mixed>> $specifications
      */
     public function __construct(private array $specifications = []) {}
 
@@ -27,7 +27,7 @@ final readonly class OrSpecification implements Specification
     }
 
     /**
-     * @return Specification[]
+     * @return array<int, Specification<mixed>>
      */
     public function getSpecifications(): array
     {
@@ -36,9 +36,14 @@ final readonly class OrSpecification implements Specification
 
     /**
      * Factory method for creating an OR condition
+     *
+     * @param Specification<mixed> ...$specifications
      */
     public static function create(Specification ...$specifications): self
     {
-        return new self(specifications: $specifications);
+        // A variadic is always int-keyed at runtime; Psalm types it as
+        // `array<array-key, …>`, and `array_values()` is the no-op that
+        // restores the `array<int, …>` the constructor declares.
+        return new self(specifications: array_values($specifications));
     }
 }

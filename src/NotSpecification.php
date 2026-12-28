@@ -10,6 +10,9 @@ namespace Rasuvaeff\Specification;
  */
 final readonly class NotSpecification implements Specification
 {
+    /**
+     * @param Specification<mixed> $specification
+     */
     public function __construct(
         private Specification $specification,
     ) {}
@@ -25,11 +28,17 @@ final readonly class NotSpecification implements Specification
         return $visitor->visitNot($this);
     }
 
+    /**
+     * @return Specification<mixed>
+     */
     public function getSpecification(): Specification
     {
         return $this->specification;
     }
 
+    /**
+     * @param Specification<mixed> $specification
+     */
     public static function create(Specification $specification): self
     {
         return new self(specification: $specification);

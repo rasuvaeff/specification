@@ -11,7 +11,7 @@ namespace Rasuvaeff\Specification;
 final readonly class CompositeSpecification implements Specification
 {
     /**
-     * @param Specification[] $specifications
+     * @param array<int, Specification<mixed>> $specifications
      */
     public function __construct(
         private array $specifications = [],
@@ -28,6 +28,9 @@ final readonly class CompositeSpecification implements Specification
         return $visitor->visitComposite($this);
     }
 
+    /**
+     * @param Specification<mixed> $specification
+     */
     public function withSpecification(Specification $specification): self
     {
         return new self([...$this->specifications, $specification]);
@@ -41,6 +44,9 @@ final readonly class CompositeSpecification implements Specification
         return $this->withSpecification(specification: OrConditionSpecification::fromArray(conditions: $conditions));
     }
 
+    /**
+     * @param Specification<mixed> $specification
+     */
     public function withNot(Specification $specification): self
     {
         return $this->withSpecification(specification: new NotSpecification(specification: $specification));
@@ -84,7 +90,7 @@ final readonly class CompositeSpecification implements Specification
     }
 
     /**
-     * @return Specification[]
+     * @return array<int, Specification<mixed>>
      */
     public function getSpecifications(): array
     {
